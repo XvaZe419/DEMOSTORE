@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AESSDEMO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,sans-serif;
+}
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+html{scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 50% 25%, rgba(255,255,255,.08), transparent 60%);
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.7);
+    backdrop-filter:blur(12px);
+    z-index:10;
+}
+.logo{
+    font-weight:900;
+    letter-spacing:2px;
+}
+.menu{
+    display:flex;
+    gap:30px;
+    font-size:12px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:15px;
+}
+.hero h1{
+    font-size:90px;
+    font-weight:900;
+    text-shadow:0 0 40px rgba(255,255,255,.4);
+}
+.hero p{
+    color:#aaa;
+    font-size:14px;
+    letter-spacing:2px;
+}
+
+/* PRODUCTS */
+.products{
+    padding:140px 40px 80px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+}
+.product{
+    background:#0a0a0a;
+    border-radius:18px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.4s;
+}
+.product:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(255,255,255,.15);
+}
+.product img{
+    width:100%;
+    height:360px;
+    object-fit:cover;
+}
+.product-info{
+    padding:20px;
+}
+.product-info h3{
+    font-size:15px;
+    letter-spacing:1px;
+}
+.product-info span{
+    color:#888;
+    font-size:13px;
+}
+
+/* FOOTER */
+footer{
+    padding:40px;
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    font-style:italic;
+    font-size:13px;
+    color:#aaa;
+}
+footer span{
+    cursor:pointer;
+    transition:.3s;
+}
+footer span:hover{
+    color:#fff;
+}
+
+/* MODALS */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:20;
+}
+.modal.active{display:flex;}
+
+.modal-content{
+    background:#0b0b0b;
+    border-radius:22px;
+    padding:30px;
+    max-width:520px;
+    width:90%;
+    animation:scale .4s ease;
+}
+@keyframes scale{
+    from{transform:scale(.85);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+.close{
+    text-align:right;
+    color:#777;
+    cursor:pointer;
+}
+
+/* PRODUCT MODAL */
+.size-grid{
+    display:flex;
+    gap:10px;
+    margin:15px 0;
+}
+.size{
+    padding:8px 14px;
+    border:1px solid #555;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+.size.active, .size:hover{
+    background:#fff;
+    color:#000;
+}
+
+/* BUTTONS */
+.btn{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border-radius:22px;
+    border:1px solid #fff;
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    transition:.4s;
+}
+.btn:hover{
+    background:#fff;
+    color:#000;
+}
+
+/* CART BTN */
+.cart-float{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    padding:12px 20px;
+    border-radius:30px;
+    border:1px solid #fff;
+    background:#000;
+    cursor:pointer;
+    transition:.4s;
+}
+.cart-float:hover{
+    background:#fff;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AESSDEMO</div>
+    <div class="menu">
+        <div onclick="scrollHome()">MENU</div>
+        <div onclick="openCart()">CART</div>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <h1>AESSDEMO</h1>
+    <p>MINIMAL DIGITAL FASHION STORE</p>
+</section>
+
+<section class="products">
+    <div class="product" onclick="openProduct('VOID T-SHIRT',2900)">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+        <div class="product-info">
+            <h3>VOID T-SHIRT</h3>
+            <span>2 900 ₽</span>
+        </div>
+    </div>
+
+    <div class="product" onclick="openProduct('NOIR HOODIE',6500)">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7">
+        <div class="product-info">
+            <h3>NOIR HOODIE</h3>
+            <span>6 500 ₽</span>
+        </div>
+    </div>
+
+    <div class="product" onclick="openProduct('SHADOW PANTS',4300)">
+        <img src="https://images.unsplash.com/photo-1593032457869-3d4d85a4a41b">
+        <div class="product-info">
+            <h3>SHADOW PANTS</h3>
+            <span>4 300 ₽</span>
+        </div>
+    </div>
+
+    <div class="product" onclick="openProduct('BLOCK JACKET',9700)">
+        <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923">
+        <div class="product-info">
+            <h3>BLOCK JACKET</h3>
+            <span>9 700 ₽</span>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <span onclick="scrollHome()">HOME</span>
+    <span onclick="openContacts()">CONTACTS</span>
+    <span onclick="openOferta()">OFERTA</span>
+</footer>
+
+<div class="cart-float" onclick="openCart()">CART</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <div class="close" onclick="closeModal()">✕</div>
+        <h2 id="prodName"></h2>
+        <p id="prodPrice"></p>
+
+        <p style="color:#aaa;margin-top:10px;">Выберите размер:</p>
+        <div class="size-grid">
+            <div class="size" onclick="selectSize(this)">S</div>
+            <div class="size" onclick="selectSize(this)">M</div>
+            <div class="size" onclick="selectSize(this)">L</div>
+            <div class="size" onclick="selectSize(this)">XL</div>
+        </div>
+
+        <button class="btn" onclick="addToCart()">Добавить в корзину</button>
+    </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <div class="close" onclick="closeModal()">✕</div>
+        <h2>Корзина</h2>
+        <p style="color:#aaa;margin-top:5px;">Сюда вы можете добавить нужные вам товары</p>
+
+        <button class="btn" onclick="addAll()">+ CART (добавить все товары с сайта)</button>
+
+        <div id="cartList" style="margin-top:15px;color:#aaa;"></div>
+        <div id="cartSum" style="margin-top:10px;"></div>
+
+        <button class="btn" onclick="checkout()">Оформить</button>
+    </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <div class="close" onclick="closeModal()">✕</div>
+        <h2 id="infoTitle"></h2>
+        <p id="infoText"></p>
+    </div>
+</div>
+
+<script>
+let cart=[];
+let currentProduct=null;
+let currentPrice=0;
+let selectedSize=null;
+
+function scrollHome(){
+    document.getElementById("home").scrollIntoView({behavior:"smooth"});
+}
+
+function openProduct(name,price){
+    currentProduct=name;
+    currentPrice=price;
+    selectedSize=null;
+
+    document.getElementById("prodName").innerText=name;
+    document.getElementById("prodPrice").innerText=price+" ₽";
+    document.querySelectorAll(".size").forEach(s=>s.classList.remove("active"));
+    document.getElementById("productModal").classList.add("active");
+}
+
+function selectSize(el){
+    document.querySelectorAll(".size").forEach(s=>s.classList.remove("active"));
+    el.classList.add("active");
+    selectedSize=el.innerText;
+}
+
+function addToCart(){
+    if(!selectedSize){
+        alert("Выберите размер");
+        return;
+    }
+    cart.push({name:currentProduct,price:currentPrice,size:selectedSize});
+    closeModal();
+}
+
+function openCart(){
+    document.getElementById("cartModal").classList.add("active");
+    renderCart();
+}
+
+function addAll(){
+    const products=[
+        {name:"VOID T-SHIRT",price:2900},
+        {name:"NOIR HOODIE",price:6500},
+        {name:"SHADOW PANTS",price:4300},
+        {name:"BLOCK JACKET",price:9700}
+    ];
+    products.forEach(p=>cart.push({...p,size:"M"}));
+    renderCart();
+}
+
+function renderCart(){
+    let list=document.getElementById("cartList");
+    let sum=document.getElementById("cartSum");
+    list.innerHTML="";
+    let total=0;
+
+    cart.forEach((item,i)=>{
+        list.innerHTML+=`${i+1}. ${item.name} (${item.size}) — ${item.price} ₽<br>`;
+        total+=item.price;
+    });
+
+    sum.innerHTML="<br><b>Сумма: "+total+" ₽</b>";
+}
+
+function checkout(){
+    window.location.href="https://t.me/aessgaz";
+}
+
+function openContacts(){
+    document.getElementById("infoTitle").innerText="CONTACTS";
+    document.getElementById("infoText").innerText="Telegram: @aessgaz";
+    document.getElementById("infoModal").classList.add("active");
+}
+
+function openOferta(){
+    document.getElementById("infoTitle").innerText="OFERTA";
+    document.getElementById("infoText").innerText=
+    "Продавец осуществляет продажу товаров дистанционным способом. Покупатель — физическое лицо, приобретающее товар для личных, семейных и бытовых нужд. "+
+    "Все персональные данные покупателей защищены и не передаются третьим лицам. "+
+    "ИНН владельца магазина предоставляется по запросу при оформлении заказа. "+
+    "Оплата осуществляется по предварительной договоренности. "+
+    "Покупка является добровольной. Конфиденциальность сделки гарантируется.";
+    document.getElementById("infoModal").classList.add("active");
+}
+
+function closeModal(){
+    document.querySelectorAll(".modal").forEach(m=>m.classList.remove("active"));
+}
+</script>
+
+</body>
+</html>
